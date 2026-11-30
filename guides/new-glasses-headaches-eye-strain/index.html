@@ -492,7 +492,7 @@ footer{position:relative}
   <p class="eyebrow">Eye care guide</p>
   <h1>New glasses giving you headaches or eye strain?</h1>
   <p class="lead"><b>Feeling a bit strange at first in new glasses is common. If headaches carry on after the first week or two, bring the glasses back.</b> We check the prescription, the measurements and the fit, wherever you bought them.</p>
-  <div class="btn-row"><a class="btn" href="https://api.leadconnectorhq.com/widget/booking/4sJKbS06FGilvKy4Kjwy">Book an eye test</a><a class="btn ghost" href="sms:+447405935793">Text us</a></div>
+  <div class="btn-row"><a class="btn" href="https://api.leadconnectorhq.com/widget/booking/4sJKbS06FGilvKy4Kjwy">Book an eye test</a><a class="btn ghost" href="sms:+447405935793">Text us</a></div><p class="nextslots" data-nextslots data-label="In Liverpool? Next eye tests on Park Road" style="margin:14px 0 0;min-height:3.1em;font-size:16px;line-height:1.55">Book online any time, day or night.</p>
   <ul class="trust"><li><span class="stars">★★★★★</span><b>217 five-star</b> Google reviews</li><li>Second opinions welcome</li><li>Free parking outside</li></ul>
 </div></div></section>
 <section><div class="wrap"><p class="topbyline" style="font-size:.95rem;margin:0;max-width:none;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--slate)"><b>By Gavin Winstanley</b><span>Frame maker and varifocal fitter, Park Road, Liverpool, since 1998</span><span>Updated <time datetime="2026-11-14">14 November 2026</time></span></p></div></section>
@@ -618,6 +618,15 @@ document.addEventListener('click',function(e){
   e.preventDefault();openIt(h);
 });
 })();</script>
+<script>(function(){var els=document.querySelectorAll('[data-nextslots]');if(!els.length||!window.fetch||!window.Intl)return;
+function go(){var s=Date.now()+2*36e5,e=s+10*864e5;
+fetch('https://backend.leadconnectorhq.com/calendars/4sJKbS06FGilvKy4Kjwy/free-slots?startDate='+s+'&endDate='+e+'&timezone=Europe%2FLondon',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;var out=[];
+Object.keys(d).sort().forEach(function(k){if(out.length>=3||!/^\d{4}-\d\d-\d\d$/.test(k))return;var sl=((d[k]||{}).slots||[]).filter(function(x){return Date.parse(x)>s});if(sl.length)out.push(sl[0])});
+if(!out.length)return;
+var fd=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/London'}),ft=new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Europe/London'});
+var html=out.map(function(x){var t=new Date(x);return '<a href="https://api.leadconnectorhq.com/widget/booking/4sJKbS06FGilvKy4Kjwy" style="white-space:nowrap">'+fd.format(t)+', '+ft.format(t).replace(' ','')+'</a>'}).join(' · ');
+[].forEach.call(els,function(el){el.innerHTML='<b>'+(el.getAttribute('data-label')||'Next eye tests')+':</b> '+html})}).catch(function(){})}
+if(document.readyState==='complete')setTimeout(go,1500);else window.addEventListener('load',function(){setTimeout(go,1500)})})();</script>
 
 <script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var gs=[].slice.call(document.querySelectorAll('.iris'));if(!gs.length)return;var S=gs.map(function(){return{tx:0,ty:0,cx:0,cy:0}}),raf=0;function step(){var more=false;gs.forEach(function(g,i){var s=S[i];s.cx+=(s.tx-s.cx)*.18;s.cy+=(s.ty-s.cy)*.18;g.setAttribute('transform','translate('+s.cx.toFixed(2)+' '+s.cy.toFixed(2)+')');if(Math.abs(s.tx-s.cx)>.05||Math.abs(s.ty-s.cy)>.05)more=true});raf=more?requestAnimationFrame(step):0}function move(x,y){gs.forEach(function(g,i){var r=g.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,m=Math.min(1,d/420)*32;S[i].tx=dx/d*m;S[i].ty=dy/d*m});if(!raf)raf=requestAnimationFrame(step)}if(matchMedia('(hover:hover) and (pointer:fine)').matches){addEventListener('pointermove',function(e){move(e.clientX,e.clientY)},{passive:true})}else{addEventListener('touchmove',function(e){var t=e.touches[0];if(t)move(t.clientX,t.clientY)},{passive:true});addEventListener('touchend',function(){S.forEach(function(s){s.tx=0;s.ty=0});if(!raf)raf=requestAnimationFrame(step)},{passive:true})}})();</script>
 </body>

@@ -536,7 +536,21 @@ footer{position:relative}
 <details><summary>Can I get same-day glasses on a Saturday?</summary><p>No. We are open Monday to Friday, 9am to 5pm, and closed at weekends.</p></details>
 <details><summary>Do I need an appointment?</summary><p>Not for glazing. Just call in, or text us your prescription first so we can check the lenses.</p></details>
 </div></div></section>
-<script>document.querySelectorAll('.vfacade').forEach(function(b){b.addEventListener('click',function(){if(window.gtag)gtag('event','video_play',{page_path:location.pathname,video_title:(b.getAttribute('aria-label')||'').slice(0,60)});if(b.dataset.src){var v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('aria-label',b.getAttribute('aria-label'));b.replaceWith(v);v.play();return}var f=document.createElement('iframe');f.src=b.dataset.yt?'https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1':'https://player.vimeo.com/video/'+b.dataset.vid+'?autoplay=1&title=0&byline=0&portrait=0&badge=0&autopause=0&app_id=58479';f.allow='autoplay; fullscreen; picture-in-picture';f.setAttribute('allowfullscreen','');f.title=b.getAttribute('aria-label');b.replaceWith(f)})})</script>
+<script>document.querySelectorAll('.vfacade').forEach(function(b){b.addEventListener('click',function(){if(window.gtag)gtag('event','video_play',{page_path:location.pathname,video_title:(b.getAttribute('aria-label')||'').slice(0,60)});if(b.dataset.src){var v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('aria-label',b.getAttribute('aria-label'));
+var track;
+if (b.dataset.captions) {
+  track = document.createElement('track');
+  track.kind = 'captions';
+  track.srclang = 'en-GB';
+  track.label = 'English (UK)';
+  track.src = b.dataset.captions;
+  track.default = true;
+  v.classList.add('offer-explainer');
+  v.appendChild(track);
+}
+b.replaceWith(v);
+if (track) track.track.mode = 'showing';
+v.play();return}var f=document.createElement('iframe');f.src=b.dataset.yt?'https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1':'https://player.vimeo.com/video/'+b.dataset.vid+'?autoplay=1&title=0&byline=0&portrait=0&badge=0&autopause=0&app_id=58479';f.allow='autoplay; fullscreen; picture-in-picture';f.setAttribute('allowfullscreen','');f.title=b.getAttribute('aria-label');b.replaceWith(f)})})</script>
 <section><div class="wrap"><p class="small" style="margin:0"><b>Read next:</b> <a href="/guides/independent-opticians-vs-chains/">Independent opticians vs the big chains</a> · <a href="/thin-lenses-liverpool/">Thin lenses for strong prescriptions</a></p></div></section>
 <section class="green cta-final"><div class="wrap"><h2>Need glasses today?</h2><p class="lead" style="color:#e7dcc0">Text us a photo of your prescription and we will tell you what we can do. 252 Park Road, Dingle, opposite Tesco Extra, free parking. Monday to Friday, 9am to 5pm.</p><div class="btn-row"><a class="btn" href="https://api.leadconnectorhq.com/widget/booking/4sJKbS06FGilvKy4Kjwy">Book an eye test</a><a class="btn ghost" href="sms:+447405935793">Text us</a></div><p>Or call <a href="tel:+441517260622">0151 726 0622</a></p></div></section>
 
