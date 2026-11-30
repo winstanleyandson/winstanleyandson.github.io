@@ -515,6 +515,7 @@ footer{position:relative}
 @media(min-width:720px){.proof2{grid-template-columns:320px 1fr}.proof2 .vsl{grid-column:1;grid-row:1/span 2}.proof-text{grid-column:2}.proof-reviews{grid-column:2}}
 .vfacade img{aspect-ratio:9/16}
 .offer-hero .vsl video,.proof2 .vsl video{display:block;width:100%;height:100%;object-fit:contain}
+video.offer-explainer::cue{font-family:system-ui,sans-serif;font-size:15px;font-weight:600;color:#fff;background:rgba(0,0,0,.82)}
 .vwide{aspect-ratio:16/9;max-width:560px}
 .vwide .vfacade img{aspect-ratio:16/9}
 </style>
@@ -569,7 +570,7 @@ footer{position:relative}
 
 <section><div class="wrap proof2">
   <div class="proof-text"><p class="eyebrow">Proof</p><h2>What is actually included, from Gavin</h2><p>Gavin explains what is included in the December offer, what the lens upgrades do and how we fit your varifocals.</p></div>
-  <div class="vsl"><button class="vfacade" type="button" data-src="https://files.leadconnectorhq.com/file/6b0dda9aab9c968c9c207c0c/winstanley-varifocal-offer-december-2026.mp4" aria-label="Watch Gavin explain · 3:40: Gavin explains the varifocal offer"><img src="/images/poster-gavin.jpg" alt="" width="480" height="853" loading="lazy" decoding="async"><div class="play"><span></span>Watch Gavin explain · 3:40</div></button></div>
+  <div class="vsl"><button class="vfacade" type="button" data-src="/images/december-varifocal-explainer-2026-regrade.mp4" data-captions="/images/December-varifocal-explainer-en-GB.vtt" aria-label="Watch Gavin explain · 3:21: Gavin explains the varifocal offer"><img src="/images/poster-gavin.jpg" alt="" width="480" height="853" loading="lazy" decoding="async"><div class="play"><span></span>Watch Gavin explain · 3:21</div></button></div>
   <div class="proof-reviews grid"><div class="review"><div class="stars" aria-label="Five stars">★★★★★</div><p>“My first pair of varifocals, and I knew they specialised in them. I chose the bespoke frames and I absolutely love them. They were worth every penny.”</p><div class="who">Olivia C. · Google review</div></div><div class="review"><div class="stars" aria-label="Five stars">★★★★★</div><p>“I decided to go for the Nikon lens and the difference is like night and day compared to my five-month-old lenses from a well known high street chain.”</p><div class="who">Kin K. · Google review</div></div><div class="review"><div class="stars" aria-label="Five stars">★★★★★</div><p>“I had no idea that a greater field of vision than my existing lenses was even an option, or that technology to measure my frame and lenses to fit so accurately existed.”</p><div class="who">Kris M. · Google review</div></div><div class="review"><div class="stars" aria-label="Five stars">★★★★★</div><p>“Their technology to get your prescription spot on is like something from the future. No pushy suggestions to upgrade. Frames to suit every budget, and 0% payment plans without credit checks.”</p><div class="who">Miles T. · Google review</div></div></div>
   <p class="small proof-reviews" style="margin:0">Four of our 217 five-star Google reviews, quoted as written. <a href="/reviews/">Read more patient reviews</a>.</p>
 </div></section>
@@ -632,7 +633,21 @@ footer{position:relative}
 
 <section class="green cta-final"><div class="wrap"><h2>Claim up to £347 of free upgrades</h2><p class="lead" style="color:#e7dcc0">100 pairs. Ends 31 December 2026. <a href="https://www.google.com/maps/search/?api=1&query=Winstanley+%26+Son+252+Park+Road+Liverpool&query_place_id=ChIJjXJh8ugge0gRZP3_1jIuGXI" style="color:inherit">252 Park Road, Dingle, Liverpool L8 4UE</a>, opposite Tesco Extra. Monday to Friday, 9am to 5pm. Free parking outside and at Tesco, no time limit.</p><div class="btn-row"><a class="btn" style="background:var(--gold);border-color:var(--gold);color:var(--ink)" href="https://api.leadconnectorhq.com/widget/booking/4sJKbS06FGilvKy4Kjwy">Book my free eye test</a><a class="btn ghost" style="color:var(--parchment);border-color:var(--parchment)" href="https://wa.me/441514539045">WhatsApp us</a></div>
 <p class="ps" style="color:#e7dcc0;border-color:rgba(255,255,255,.2)"><b style="color:var(--gold)">P.S.</b> If you have ever been told you “just need to get used to” varifocals, watch the video above first. Usually the problem was the fitting, not you.</p></div></section>
-<script>document.querySelectorAll('.vfacade').forEach(function(b){b.addEventListener('click',function(){if(window.gtag)gtag('event','video_play',{page_path:location.pathname,video_title:(b.getAttribute('aria-label')||'').slice(0,60)});if(b.dataset.src){var v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('aria-label',b.getAttribute('aria-label'));b.replaceWith(v);v.play();return}var f=document.createElement('iframe');f.src=b.dataset.yt?'https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1':'https://player.vimeo.com/video/'+b.dataset.vid+'?autoplay=1&title=0&byline=0&portrait=0&badge=0&autopause=0&app_id=58479';f.allow='autoplay; fullscreen; picture-in-picture';f.setAttribute('allowfullscreen','');f.title=b.getAttribute('aria-label');b.replaceWith(f)})})</script>
+<script>document.querySelectorAll('.vfacade').forEach(function(b){b.addEventListener('click',function(){if(window.gtag)gtag('event','video_play',{page_path:location.pathname,video_title:(b.getAttribute('aria-label')||'').slice(0,60)});if(b.dataset.src){var v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('aria-label',b.getAttribute('aria-label'));
+var track;
+if (b.dataset.captions) {
+  track = document.createElement('track');
+  track.kind = 'captions';
+  track.srclang = 'en-GB';
+  track.label = 'English (UK)';
+  track.src = b.dataset.captions;
+  track.default = true;
+  v.classList.add('offer-explainer');
+  v.appendChild(track);
+}
+b.replaceWith(v);
+if (track) track.track.mode = 'showing';
+v.play();return}var f=document.createElement('iframe');f.src=b.dataset.yt?'https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1':'https://player.vimeo.com/video/'+b.dataset.vid+'?autoplay=1&title=0&byline=0&portrait=0&badge=0&autopause=0&app_id=58479';f.allow='autoplay; fullscreen; picture-in-picture';f.setAttribute('allowfullscreen','');f.title=b.getAttribute('aria-label');b.replaceWith(f)})})</script>
 
 
 </main>
