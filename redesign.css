@@ -68,7 +68,7 @@ section+section>.wrap {border-top:1px solid var(--line)}
 .mast .wide {width:min(100% - 24px,71rem);justify-content:space-between;padding-block:7px}
 .mast a,.dock a,.rows>a,.btn,.close,.directory a {text-decoration:none}
 .mast .brand {font:600 1.125rem/1.12 var(--serif);font-variant:small-caps lining-nums;letter-spacing:.02em}
-.mast .brand img {flex:none}
+.mast .brand img,.brand svg.eye {flex:none}
 .brand small {display:block;font:500 .875rem/1.25 system-ui,sans-serif;letter-spacing:.055em;margin-top:3px}
 .compact small {display:none}
 #opener {flex:none;flex-direction:column;justify-content:center;gap:1px;font-size:.875rem;font-weight:600}
@@ -145,7 +145,7 @@ details>p {padding-bottom:1rem}
 footer {padding-bottom:2rem}
 footer .brand {display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none}
 footer .name {margin-top:.8rem;font-family:var(--serif)}
-footer .brand img {height:auto}
+footer .brand img,.brand svg.eye {height:auto}
 footer .wrap {font-size:1rem}
 footer nav,footer .cols {display:grid;gap:0 1rem}
 footer nav {grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
@@ -201,12 +201,12 @@ dt {margin-top:1rem}
 @media (max-width:359px) {
   .mast small,.dock svg {display:none}
   .mast .brand {font-size:1rem}
-  .mast .brand img {width:42px;height:42px}
+  .mast .brand img,.brand svg.eye {width:42px;height:42px}
   .dock a {padding-inline:4px}
   h1 {font-size:2rem}
 }
 @media (max-width:259px) {
-  .mast .brand img,.rows svg,.close svg {display:none}
+  .mast .brand img,.brand svg.eye,.rows svg,.close svg {display:none}
   .dock {padding-inline:3px}
   .mast .wide {width:calc(100% - 10px)}
   .dock a {font-size:.875rem}
@@ -217,7 +217,7 @@ dt {margin-top:1rem}
   .dock .digits {display:inline}
   .ring span:first-of-type {display:none}
   .mast .brand {font-size:1.35rem}
-  .mast .brand img {width:50px;height:50px}
+  .mast .brand img,.brand svg.eye {width:50px;height:50px}
   .mast .wide {width:min(100% - 2 * var(--edge),71rem)}
   body {font-size:1.1875rem}
   h1 {font-size:3.3rem}
@@ -235,7 +235,7 @@ dt {margin-top:1rem}
 @media (max-height:400px) and (orientation:landscape) {
   .mast .wide {padding-block:2px}
   .mast small {display:none}
-  .mast .brand img {height:44px;width:44px}
+  .mast .brand img,.brand svg.eye {height:44px;width:44px}
   .opening h1 {font-size:1.9rem}
   .crumbs {margin:0}
   .dock {padding-block:3px}
@@ -267,7 +267,7 @@ dt {margin-top:1rem}
 }
 @media(max-width:767px){
  .mast .brand span {display:block;max-width:100%}
- .mast .brand img {min-width:40px}
+ .mast .brand img,.brand svg.eye {min-width:40px}
  .mast .brand small {letter-spacing:.02em}
  .dock a {gap:5px}
  .mast .brand {overflow-wrap:anywhere}
@@ -345,7 +345,7 @@ body:has(>.skip:focus)>.mast {opacity:0}
 .opening .btn-row+.facts,.btn-row+.pending,.two+.pending,.grid+.pending,.pending+.pending,.opening .btn-row+.eyebrow {margin-top:1rem}
 .opening .lead,.opening .lead2,.trust+p,.btn-row+p,.wrap>p+div,.wrap>div+p,.card p+ul,.wrap .stack .eyebrow+h2 {margin-top:.85rem}
 .opening .next {padding-top:.8rem}
-.practice img:not(.brand img) {height:auto;max-width:100%;object-fit:contain}
+.practice img:not(.brand img,.brand svg.eye) {height:auto;max-width:100%;object-fit:contain}
 .crumbs {flex-wrap:wrap;gap:.15rem .5rem;margin:0 0 .35rem}
 .crumbs a,.contact dd a,.maplink,.reading a,.slots a,.btn,.booklink,.change,.choose,.later a,summary,.close,footer a {min-width:44px;min-height:44px;max-width:100%}
 .booklink,.helplinks a,.small>a:only-child,.list li>a:only-child,.trust a:only-child,.sg-shake {display:inline-flex;align-items:center;min-height:44px;min-width:44px;max-width:100%;padding-block:.45rem}
@@ -1108,3 +1108,8 @@ fieldset.t-consent {min-width:0}
 .brandtile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;padding:14px 10px;background:#fff;border:1px solid #e4d9bd;border-radius:6px;text-decoration:none;color:inherit;text-align:center}
 .brandtile .cardlogo{height:30px;width:auto;max-width:86%;margin:0}
 .brandtile span{font-size:.9rem}
+
+/* the header mark blinks; its iris follows the pointer (redesign.js). Still for anyone who asks for less motion. */
+.eye .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
+@keyframes eyeblink{0%,60%,64%,100%{transform:scaleY(0)}62%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:no-preference){.eye .lid{animation:eyeblink 10s ease-in-out 2}}
