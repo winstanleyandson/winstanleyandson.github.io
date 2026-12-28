@@ -1187,6 +1187,14 @@ main [style*="font-size:.9rem"],main [style*="font-size:.95rem"],main [style*="f
 .trust a.lenslink .lensmakers span {height:48px}
 .trust a.lenslink .lenslink-t {display:block;margin-top:.45rem;text-decoration:underline;text-underline-offset:.18em}
 
+/* Lens guide (Gavin, 28 Dec 2026: "add the lens logos to the lens guide page too"): the maker's logo stands where the list number stood. */
+.steps.makers li::before {content:none;display:none}
+.makerlogo {display:flex;align-items:center;justify-content:center;align-self:start;width:96px;height:56px;padding:9px 8px;margin-bottom:.6rem;background:#fff;border:1px solid rgba(14,59,46,.14);border-radius:6px}
+.makerlogo img {display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.steps.makers li:nth-child(1) .makerlogo {padding:5px 4px}
+.steps.makers li:nth-child(4) .makerlogo {padding:9px 6px}
+@media (max-width:699px) {.steps.makers li {display:block}}
+
 /* the header mark blinks; its iris follows the pointer (redesign.js). Still for anyone who asks for less motion. */
 .eye .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
 @keyframes eyeblink{0%,60%,64%,100%{transform:scaleY(0)}62%{transform:scaleY(1)}}
