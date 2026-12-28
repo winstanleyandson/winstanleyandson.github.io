@@ -1156,6 +1156,12 @@ fieldset.t-consent {min-width:0}
 .t-pop .t-pop-x {top:-2px;right:-2px;font-size:1.4rem;color:#0e3b2e}
 .t-pop .t-consent-btns {margin-top:.6rem;position:relative}
 .t-pop .t-consent-btns button {font-weight:600}
+/* Gavin, 28 Dec 2026, asked "can the yes botton be a lot larger than no?", was told Codex and Opus both advise matching buttons, and
+   chose: "same size, yes filled green, no outlined". His decision; do not re-raise. Same size and same row. Because a fill no longer
+   means "this is your saved answer", the saved answer carries a tick instead. */
+.t-pop .t-consent-btns button[data-ck-v="granted"] {background:#0e3b2e;color:#fff}
+.t-pop .t-consent-btns button[data-ck-v="denied"],.t-pop .t-consent-btns button[data-ck-v="denied"][aria-pressed="true"] {background:#fff;color:#0e3b2e}
+.t-pop .t-consent-btns button[aria-pressed="true"]::before {content:"\2713\00a0"}
 @media (max-height:520px) {.t-pop .t-pop-detail {max-height:30vh;overflow:auto}}
 @media (min-width:700px) {.t-pop {left:auto;right:20px;bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
 body[data-bstep="2"] .dock .book,body[data-bstep="3"] .dock .book {display:none}
