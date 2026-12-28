@@ -1139,9 +1139,25 @@ fieldset.t-consent {min-width:0}
 .tryout .later+.t-last+.times,.tryout .later+.times {margin-top:1rem}
 /* 8. On a phone the advert question is part of the check screen and scrolls with it; the bar at the foot keeps the telephone
       number but drops its second booking button on steps two and three. */
-@media(max-width:699px){
-  .t-pop {position:static;max-width:none;margin:1rem 0;box-shadow:none}
-}
+/* 9. Gavin, 28 Dec 2026: "way less prominent and just a pop up that people accept easily". The in-form box on phones (rule 8,
+      277px tall at 375px) is replaced by one small pop-up on every screen size: the question, one line on Meta and "Optional", two
+      equal buttons, and the full wording one tap away under "What we share". The two buttons stay the same size and style (Codex and
+      Opus, 28 Dec: refusing must be as easy as agreeing). The page moves so Book and the links under it stay clear (room() in page.js). */
+.t-pop {max-width:21rem;border:1px solid #c8a24a;padding:.6rem .75rem .7rem;border-radius:10px;background:#fff;box-shadow:0 3px 12px rgba(14,59,46,.16)}
+.t-pop:focus {outline:none}
+.t-pop:focus-visible {outline:3px solid #21649c;outline-offset:2px}
+/* Gavin, 28 Dec 2026, later the same evening: "say the absolute bare minimul in pop up and leave rest in t&c". One short question; everything else is behind Details and on the Privacy page. */
+.t-pop .t-pop-q {margin:0;padding-right:30px;line-height:1.4}
+.t-pop .t-pop-more {position:relative;border:0;background:none;padding:0;margin:0;font:inherit;line-height:inherit;color:#0e3b2e;text-decoration:underline;cursor:pointer;white-space:nowrap}
+.t-pop .t-pop-more::after,.t-pop .t-pop-detail a::after {content:"";position:absolute;inset:-11px -8px}
+.t-pop .t-pop-more:focus-visible {outline:3px solid #21649c;outline-offset:2px}
+.t-pop .t-pop-detail {margin:.45rem 0 0;padding-top:.45rem;border-top:1px solid #e6dcc0;font-size:.9375rem;line-height:1.45}
+.t-pop .t-pop-detail a {position:relative}
+.t-pop .t-pop-x {top:-2px;right:-2px;font-size:1.4rem;color:#0e3b2e}
+.t-pop .t-consent-btns {margin-top:.6rem;position:relative}
+.t-pop .t-consent-btns button {font-weight:600}
+@media (max-height:520px) {.t-pop .t-pop-detail {max-height:30vh;overflow:auto}}
+@media (min-width:700px) {.t-pop {left:auto;right:20px;bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
 body[data-bstep="2"] .dock .book,body[data-bstep="3"] .dock .book {display:none}
 body[data-bstep="2"] .dock .ring,body[data-bstep="3"] .dock .ring {flex:1 1 100%}
 .tryout .dates a {padding-inline:0;white-space:nowrap;letter-spacing:-.01em}
