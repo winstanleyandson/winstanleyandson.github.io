@@ -1109,6 +1109,49 @@ fieldset.t-consent {min-width:0}
 .brandtile .cardlogo{height:30px;width:auto;max-width:86%;margin:0}
 .brandtile span{font-size:.9rem}
 
+/* ---- 28 Dec 2026, Codex re-mark (83, plan to pass 90). Gavin: "build the six changes you can do alone". ---- */
+/* 6. On a phone the booking button has the row to itself; Text us and WhatsApp sit side by side under it. Rows that lead with a
+      text button (same day glasses) keep their order. */
+@media(max-width:520px){
+  .btn-row:has(>a[href^="sms:"]):has(>a[href^="https://wa.me"]):not(:has(>a[href^="sms:"]:first-child)) {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .btn-row:has(>a[href^="sms:"]):has(>a[href^="https://wa.me"]):not(:has(>a[href^="sms:"]:first-child))>a {min-height:46px;margin-inline:0;justify-content:center;text-align:center}
+  .btn-row:has(>a[href^="sms:"]):has(>a[href^="https://wa.me"]):not(:has(>a[href^="sms:"]:first-child))>a:not([href^="sms:"]):not([href^="https://wa.me"]) {grid-column:1/-1}
+  .btn-row>a.action-link[href^="sms:"],.btn-row>a.action-link[href^="https://wa.me"] {border:1px solid currentColor;border-radius:4px;text-decoration:none}
+}
+/* 9. Small print at normal text size: reviews line, page trail, dates, captions, notes and the advert-measurement wording. */
+.credentials,.practice .opening .credentials,.nextslots,.crumbs,.byline p,.topbyline,.pending,.who,dt,.fine,.weekend,.filmnote,main small,
+.film figcaption,.framepic figcaption,.swatch figcaption,.quote footer,.brandtile span,.backindex,.dates a,.awaiting,
+.ck,.t-pop,.t-pop legend,.t-pop .t-consent-btns button,.t-small,.t-hint {font-size:1rem}
+/* frame pictures and time buttons drop to fewer columns when the text is enlarged, instead of squeezing */
+.framegrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr))}
+@media(min-width:760px){.framegrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}}
+.times,.tryout .t-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr))}
+/* 5. the next-times line holds room for two lines of times on a phone, so nothing moves when they arrive */
+@media(max-width:480px){.nexttimes {min-height:5.4em}}
+/* Later dates (Gavin, 28 Dec 2026): buttons under the dates, quieter than a date (paper tint, bronze edge), never solid green */
+.tryout .later {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:.6rem}
+.tryout .later[hidden],.tryout .later a[hidden] {display:none}
+.tryout .later a {display:flex;align-items:center;justify-content:center;text-align:center;width:auto;min-height:48px;padding:8px;font-size:1rem;font-weight:650;line-height:1.22;
+  text-decoration:none;background:var(--paper);color:var(--green);border:1px solid var(--bronze);border-radius:4px}
+.tryout .later a:only-child,.tryout .later a[hidden]+a,.tryout .later a:has(+a[hidden]) {grid-column:1/-1}
+.tryout .later a:focus-visible {outline:3px solid #21649c;outline-offset:2px}
+.tryout .t-last {margin:.6rem 0 0;font-size:1rem}
+.tryout .later+.t-last+.times,.tryout .later+.times {margin-top:1rem}
+/* 8. On a phone the advert question is part of the check screen and scrolls with it; the bar at the foot keeps the telephone
+      number but drops its second booking button on steps two and three. */
+@media(max-width:699px){
+  .t-pop {position:static;max-width:none;margin:1rem 0;box-shadow:none}
+}
+body[data-bstep="2"] .dock .book,body[data-bstep="3"] .dock .book {display:none}
+body[data-bstep="2"] .dock .ring,body[data-bstep="3"] .dock .ring {flex:1 1 100%}
+.tryout .dates a {padding-inline:0;white-space:nowrap;letter-spacing:-.01em}
+/* closed until Monday 4 January 2027: one line under the header, shown by the page itself only before that morning */
+.reopen {margin:0;padding:.6rem var(--edge);text-align:center;background:var(--ivory);border-bottom:1px solid var(--gold);font-size:1rem;line-height:1.4}
+.reopen a {font-weight:600}
+/* small print, second pass (28 Dec 2026 review): the labels above headings and the lines sized inside the page itself */
+.eyebrow {font-size:1rem}
+main [style*="font-size:.9rem"],main [style*="font-size:.95rem"],main [style*="font-size:.95em"] {font-size:1rem !important}
+
 /* the header mark blinks; its iris follows the pointer (redesign.js). Still for anyone who asks for less motion. */
 .eye .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
 @keyframes eyeblink{0%,60%,64%,100%{transform:scaleY(0)}62%{transform:scaleY(1)}}
