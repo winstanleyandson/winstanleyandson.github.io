@@ -199,7 +199,7 @@
 <script>
 (function(){
 var ID='G-JHDZW4KQNL',PX='1684805635896482',C=window.winstanleyConsent,state=C?C.get():null;
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
+window.dataLayer=window.dataLayer||[];function gtag(){if(arguments[0]==='event'&&!(window.winstanleyConsentNow&&window.winstanleyConsentNow()==='granted'))return;dataLayer.push(arguments)}window.gtag=gtag;
 gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
 gtag('js',new Date());gtag('config',ID,{send_page_view:true});
 var adMeasurementGranted=false;
